@@ -1,5 +1,11 @@
 import { createAction, props } from "@ngrx/store";
 import { EarthquakeFeatureCollection } from "../../quake-catalog.service";
+import { FormControl } from "@angular/forms";
+
+export interface QuakeSearchCriteriaForm {
+    starttime: FormControl<Date | null>,
+    endtime: FormControl<Date | null>,
+}
 
 export interface QuakeSearchCriteria {
     limit: number,
