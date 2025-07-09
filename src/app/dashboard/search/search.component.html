@@ -1,12 +1,110 @@
 <form [formGroup]="searchForm" (ngSubmit)="onSubmit()">
-    <mat-form-field>
-        <mat-label>Choose a date</mat-label>
-        <input formControlName="starttime" matInput [matDatepicker]="starttimepicker">
-        <mat-hint>MM/DD/YYYY</mat-hint>
-        <mat-datepicker-toggle matIconSuffix [for]="starttimepicker"></mat-datepicker-toggle>
-        <mat-datepicker #starttimepicker></mat-datepicker>
-    </mat-form-field>
-    <button type="submit">
-        Search
-    </button>
+    <div class="filters">
+
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Date Range</mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="facet">
+                    <mat-form-field>
+                        <mat-label>Choose start date</mat-label>
+                        <input formControlName="starttime" matInput [matDatepicker]="starttimepicker">
+                        <mat-hint>MM/DD/YYYY</mat-hint>
+                        <mat-datepicker-toggle matIconSuffix [for]="starttimepicker"></mat-datepicker-toggle>
+                        <mat-datepicker #starttimepicker></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Choose end date</mat-label>
+                        <input formControlName="endtime" matInput [matDatepicker]="endtimepicker">
+                        <mat-hint>MM/DD/YYYY</mat-hint>
+                        <mat-datepicker-toggle matIconSuffix [for]="endtimepicker"></mat-datepicker-toggle>
+                        <mat-datepicker #endtimepicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Magnitude Range</mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="facet">
+                    <mat-form-field>
+                        <mat-label>Choose min magnitude</mat-label>
+                        <input formControlName="minmagnitude" matInput type="number">
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Choose max magnitude</mat-label>
+                        <input formControlName="maxmagnitude" matInput type="number">
+                    </mat-form-field>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Geographic Area</mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="facet">
+                    <mat-form-field>
+                        <mat-label>Location type</mat-label>
+                        <mat-select [(value)]="selectedLocation">
+                            @for (location of locations; track location) {
+                            <mat-option [value]="location.code">{{location.desc}}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="selectedLocation === EarthquakeLocation.Rectangle">
+                        <div formGroupName="rectangleLocation" class="facet">
+                            <mat-form-field>
+                                <mat-label>Choose min latitude</mat-label>
+                                <input formControlName="minlatitude" matInput type="number">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Choose min longitude</mat-label>
+                                <input formControlName="minlongitude" matInput type="number">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Choose max latitude</mat-label>
+                                <input formControlName="maxlatitude" matInput type="number">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Choose max longitude</mat-label>
+                                <input formControlName="maxlongitude" matInput type="number">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div *ngIf="selectedLocation === EarthquakeLocation.Circle">
+                        <div formGroupName="circleLocation" class="facet">
+                            <mat-form-field>
+                                <mat-label>Choose latitude</mat-label>
+                                <input formControlName="latitude" matInput type="number">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Choose longitude</mat-label>
+                                <input formControlName="latitude" matInput type="number">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Choose depth</mat-label>
+                                <input formControlName="maxradius" matInput type="number">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <div class="buttons">
+            <button mat-flat-button type="submit">
+                Reset <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="close"></mat-icon>
+            </button>
+            <button mat-raised-button color="primary">
+                Search
+            </button>
+        </div>
+
+    </div>
 </form>
