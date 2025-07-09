@@ -16,11 +16,15 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
-
+import { DrawerComponent } from './drawer/drawer.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 @NgModule({
   declarations: [
-    SearchComponent
+    SearchComponent,
+    DrawerComponent,
+    DashboardComponent
   ],
   imports: [
     CommonModule,
@@ -35,6 +39,7 @@ import { MatButtonModule } from '@angular/material/button';
     MatButtonModule,
     MatIconModule,
     MatDividerModule,
+    BrowserAnimationsModule,
     StoreModule.forFeature(searchFeature),
     EffectsModule.forFeature([
       SearchEffects

@@ -1,0 +1,10 @@
+<div class="drawer" [@slideInOut]="drawerState">
+
+    <div class="content">
+        <ng-content></ng-content>
+        <mat-icon class="toggle" (click)="toggleDrawer()">
+            {{ isDrawerOpen ? 'chevron_left' :' chevron_right' }}
+        </mat-icon>
+    </div>
+
+</div>
