@@ -4,16 +4,16 @@ import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-cata
 
 export interface SearchState {
     collection: EarthquakeFeatureCollection | null;
-    strongest: EarthquakeFeature[] | null;
-    averageMagnitude: number | null;
-    frequency: number | null;
+    strongest: EarthquakeFeature[];
+    averageMagnitude: number;
+    frequency: number;
 }
 
 const initialState: SearchState = {
     collection: null,
-    strongest: null,
-    averageMagnitude: null,
-    frequency: null,
+    strongest: [],
+    averageMagnitude: 0,
+    frequency: 0,
 };
 
 export const searchReducer = createReducer(initialState,

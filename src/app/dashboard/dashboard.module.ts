@@ -18,17 +18,20 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table';
 import { DrawerComponent } from './drawer/drawer.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { SummaryComponent } from './summary/summary.component';
+import { AlertTableComponent } from './alert-table/alert-table.component';
 
 @NgModule({
   declarations: [
     SearchComponent,
     DrawerComponent,
     DashboardComponent,
-    SummaryComponent
+    SummaryComponent,
+    AlertTableComponent
   ],
   imports: [
     CommonModule,
@@ -44,6 +47,7 @@ import { SummaryComponent } from './summary/summary.component';
     MatIconModule,
     MatDividerModule,
     MatCardModule,
+    MatTableModule,
     MatSidenavModule,
     BrowserAnimationsModule,
     StoreModule.forFeature(searchFeature),

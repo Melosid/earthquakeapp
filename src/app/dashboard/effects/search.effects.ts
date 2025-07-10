@@ -33,12 +33,12 @@ export class SearchEffects {
                 map(data => {
                     const count = data.metadata.count;
                     const strongest = data.features.slice(0, 3);
-                    let totalMag = 0; 
+                    let totalMag = 0;
                     for (let index = 0; index < data.features.length; index++) {
                         const quake = data.features[index];
                         totalMag += quake.properties.mag;
                     }
-                    const averageMagnitude = totalMag/count;
+                    const averageMagnitude = totalMag / count;
                     // TODO make this dynamic
                     const frequency = 0;
                     return loadResultsSummaryComplete({ strongest, averageMagnitude, frequency })
