@@ -1,0 +1,21 @@
+.title {
+    font-weight: 500;
+}
+
+.cards {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+
+    .avg-mag {
+        flex: 1;
+    }
+
+    .frequency {
+        flex: 1;
+    }
+
+    .strongest {
+        flex: 2;
+    }
+}

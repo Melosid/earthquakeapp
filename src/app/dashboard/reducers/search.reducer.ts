@@ -1,17 +1,23 @@
 import { createFeature, createFeatureSelector, createReducer, createSelector, on } from "@ngrx/store";
 import { loadResultsComplete } from "../actions/search.actions";
-import { EarthquakeFeatureCollection } from "../../quake-catalog.service";
+import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 
 export interface SearchState {
-    collection: EarthquakeFeatureCollection | null
+    collection: EarthquakeFeatureCollection | null;
+    strongest: EarthquakeFeature[] | null;
+    averageMagnitude: number | null;
+    frequency: number | null;
 }
 
 const initialState: SearchState = {
-    collection: null
+    collection: null,
+    strongest: null,
+    averageMagnitude: null,
+    frequency: null,
 };
 
-export const searchReducer = createReducer(initialState, 
-    on(loadResultsComplete, (state, {data}) => {
+export const searchReducer = createReducer(initialState,
+    on(loadResultsComplete, (state, { data }) => {
         return {
             ...state,
             collection: data

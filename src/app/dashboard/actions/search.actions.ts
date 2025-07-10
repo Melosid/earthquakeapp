@@ -1,6 +1,13 @@
 import { createAction, props } from "@ngrx/store";
-import { EarthquakeFeatureCollection } from "../../quake-catalog.service";
+import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 import { FormControl, FormGroup } from "@angular/forms";
+
+export enum EearthquakeOrderBy {
+    TIME = 'time',
+    TIME_ASC = 'time-asc',
+    MAGNITUDE = 'magnitude',
+    MAGNITUDE_ASC = 'magnitude-asc'
+}
 
 export interface RectangleLocationForm {
     minlatitude: FormControl<number | null>,
@@ -38,7 +45,7 @@ export interface QuakeSearchCriteria {
     latitude?: number,
     longitude?: number,
     maxradius?: number,
-
+    orderby?: EearthquakeOrderBy,
 }
 
 export const loadResults = createAction(
@@ -49,6 +56,11 @@ export const loadResults = createAction(
 export const loadResultsComplete = createAction(
     '[Search] load results complete',
     props<{ data: EarthquakeFeatureCollection }>()
+);
+
+export const loadResultsSummaryComplete = createAction(
+    '[Search] load results summary complete',
+    props<{ strongest: EarthquakeFeature[], averageMagnitude: number, frequency: number }>()
 );
 
 

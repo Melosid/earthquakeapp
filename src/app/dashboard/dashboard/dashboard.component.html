@@ -1,3 +1,6 @@
-<app-drawer>
-    <app-search></app-search>
-</app-drawer>
+<mat-drawer-container class="drawer-container">
+    <mat-drawer mode="side" opened class="drawer">
+        <app-search></app-search>
+    </mat-drawer>
+    <mat-drawer-content class="content"><app-summary></app-summary></mat-drawer-content>
+</mat-drawer-container>
