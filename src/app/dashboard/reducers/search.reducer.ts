@@ -1,5 +1,5 @@
 import { createFeature, createFeatureSelector, createReducer, createSelector, on } from "@ngrx/store";
-import { loadResultsComplete } from "../actions/search.actions";
+import { loadResultsComplete, loadResultsSummaryComplete } from "../actions/search.actions";
 import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 
 export interface SearchState {
@@ -22,6 +22,14 @@ export const searchReducer = createReducer(initialState,
             ...state,
             collection: data
         }
+    }),
+    on(loadResultsSummaryComplete, (state, { strongest, averageMagnitude, frequency }) => {
+        return {
+            ...state,
+            strongest,
+            averageMagnitude,
+            frequency
+        }
     })
 )
 
@@ -33,3 +41,5 @@ export const searchFeature = createFeature({
 export const searchState = createFeatureSelector<SearchState>('search');
 
 export const getResults = createSelector(searchState, (state: SearchState) => state.collection);
+
+export const getResultsSummary = createSelector(searchState, (state: SearchState) => ({ strongest: state.strongest, averageMagnitude: state.averageMagnitude, frequency: state.frequency }));
