@@ -1,14 +1,14 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { CircleLocation, loadResults, QuakeSearchCriteriaForm, RectangleLocation } from '../actions/search.actions';
+import { CircleLocationForm, loadResults, QuakeSearchCriteria, QuakeSearchCriteriaForm, RectangleLocationForm } from '../actions/search.actions';
 import { getResults } from '../reducers/search.reducer';
 import { Subscription } from 'rxjs';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DATEPICKER_VALIDATORS } from '@angular/material/datepicker'
 
 enum EarthquakeLocation {
-  Rectangle = 0,
-  Circle = 1,
+  Rectangle = 'rectangle',
+  Circle = 'circle',
 }
 
 @Component({
@@ -22,7 +22,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   public limit: number = 50;
   public EarthquakeLocation = EarthquakeLocation;
   public locations = [{ code: EarthquakeLocation.Rectangle, desc: 'Rectangle' }, { code: EarthquakeLocation.Circle, desc: 'Circle' }];
-  public selectedLocation = EarthquakeLocation.Rectangle;
+  public selectedLocation: EarthquakeLocation | null = null;
 
   private subcriptions = new Subscription();
 
@@ -47,7 +47,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         null,
         [Validators.min(0), Validators.max(10)]
       ),
-      rectangleLocation: this.fb.group<RectangleLocation>({
+      rectangleLocation: this.fb.group<RectangleLocationForm>({
         minlatitude: this.fb.control<number | null>(
           null,
           [Validators.min(-90), Validators.max(90)]
@@ -65,7 +65,7 @@ export class SearchComponent implements OnInit, OnDestroy {
           [Validators.min(-360), Validators.max(360)]
         ),
       }),
-      circleLocation: this.fb.group<CircleLocation>({
+      circleLocation: this.fb.group<CircleLocationForm>({
         latitude: this.fb.control<number | null>(
           null,
           [Validators.min(-90), Validators.max(90)]
@@ -93,8 +93,48 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   onSubmit() {
-    console.log('form data: ', this.searchForm.getRawValue());
-    this.store.dispatch(loadResults({} as any))
+    let criteria: QuakeSearchCriteria = {};
+    if (this.searchForm.valid) {
+      criteria.starttime = this.searchForm.get('starttime')?.getRawValue()?.toISOString()?.split('T')?.[0];
+      criteria.endtime = this.searchForm.get('endtime')?.getRawValue()?.toISOString()?.split('T')?.[0];
+      criteria.minmagnitude = this.searchForm.get('minmagnitude')?.getRawValue();
+      criteria.maxmagnitude = this.searchForm.get('maxmagnitude')?.getRawValue();
+      if (this.selectedLocation === EarthquakeLocation.Rectangle) {
+        criteria.minlatitude = this.searchForm.get('rectangleLocation')?.getRawValue()?.minlatitude;
+        criteria.minlongitude = this.searchForm.get('rectangleLocation')?.getRawValue()?.minlongitude;
+        criteria.maxlatitude = this.searchForm.get('rectangleLocation')?.getRawValue()?.maxlatitude;
+        criteria.maxlongitude = this.searchForm.get('rectangleLocation')?.getRawValue()?.maxlongitude;
+      } else if (this.selectedLocation === EarthquakeLocation.Circle) {
+        criteria.latitude = this.searchForm.get('circleLocation')?.getRawValue()?.latitude;
+        criteria.longitude = this.searchForm.get('circleLocation')?.getRawValue()?.longitude;
+        criteria.maxradius = this.searchForm.get('circleLocation')?.getRawValue()?.maxradius;
+      }
+
+      for (const key in criteria) {
+        if ((criteria[key as keyof QuakeSearchCriteria]) === null
+          || criteria[key as keyof QuakeSearchCriteria] === undefined) {
+          delete criteria[key as keyof QuakeSearchCriteria];
+        }
+      }
+
+    }
+    this.store.dispatch(loadResults({ criteria }))
+  }
+
+  clear(field: string) {
+    this.searchForm.get(field)?.reset();
+  }
+
+  clearRectangle(field: string) {
+    this.searchForm.get('rectangleLocation')?.get(field)?.reset();
+  }
+
+  clearCircle(field: string) {
+    this.searchForm.get('circleLocation')?.get(field)?.reset();
+  }
+
+  clearLocation() {
+    this.selectedLocation = null;
   }
 
 }

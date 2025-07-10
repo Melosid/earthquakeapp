@@ -14,6 +14,9 @@
                         <mat-hint>MM/DD/YYYY</mat-hint>
                         <mat-datepicker-toggle matIconSuffix [for]="starttimepicker"></mat-datepicker-toggle>
                         <mat-datepicker #starttimepicker></mat-datepicker>
+                        <button type="button" mat-icon-button matSuffix *ngIf="true" (click)="clear('starttime')">
+                            <mat-icon>clear</mat-icon>
+                        </button>
                     </mat-form-field>
                     <mat-form-field>
                         <mat-label>Choose end date</mat-label>
@@ -21,6 +24,9 @@
                         <mat-hint>MM/DD/YYYY</mat-hint>
                         <mat-datepicker-toggle matIconSuffix [for]="endtimepicker"></mat-datepicker-toggle>
                         <mat-datepicker #endtimepicker></mat-datepicker>
+                        <button type="button" mat-icon-button matSuffix *ngIf="true" (click)="clear('endtime')">
+                            <mat-icon>clear</mat-icon>
+                        </button>
                     </mat-form-field>
                 </div>
             </mat-expansion-panel>
@@ -35,10 +41,16 @@
                     <mat-form-field>
                         <mat-label>Choose min magnitude</mat-label>
                         <input formControlName="minmagnitude" matInput type="number">
+                        <button type="button" mat-icon-button matSuffix *ngIf="true" (click)="clear('minmagnitude')">
+                            <mat-icon>clear</mat-icon>
+                        </button>
                     </mat-form-field>
                     <mat-form-field>
                         <mat-label>Choose max magnitude</mat-label>
                         <input formControlName="maxmagnitude" matInput type="number">
+                        <button type="button" mat-icon-button matSuffix *ngIf="true" (click)="clear('maxmagnitude')">
+                            <mat-icon>clear</mat-icon>
+                        </button>
                     </mat-form-field>
                 </div>
             </mat-expansion-panel>
@@ -57,24 +69,43 @@
                             <mat-option [value]="location.code">{{location.desc}}</mat-option>
                             }
                         </mat-select>
+                        <button mat-icon-button matSuffix *ngIf="selectedLocation" (click)="clearLocation()">
+                            <mat-icon>clear</mat-icon>
+                        </button>
                     </mat-form-field>
                     <div *ngIf="selectedLocation === EarthquakeLocation.Rectangle">
                         <div formGroupName="rectangleLocation" class="facet">
                             <mat-form-field>
                                 <mat-label>Choose min latitude</mat-label>
                                 <input formControlName="minlatitude" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearRectangle('minlatitude')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Choose min longitude</mat-label>
                                 <input formControlName="minlongitude" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearRectangle('minlongitude')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Choose max latitude</mat-label>
                                 <input formControlName="maxlatitude" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearRectangle('maxlatitude')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Choose max longitude</mat-label>
                                 <input formControlName="maxlongitude" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearRectangle('maxlongitude')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                         </div>
                     </div>
@@ -83,14 +114,26 @@
                             <mat-form-field>
                                 <mat-label>Choose latitude</mat-label>
                                 <input formControlName="latitude" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearCircle('latitude')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Choose longitude</mat-label>
-                                <input formControlName="latitude" matInput type="number">
+                                <input formControlName="longitude" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearCircle('longitude')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Choose depth</mat-label>
                                 <input formControlName="maxradius" matInput type="number">
+                                <button type="button" mat-icon-button matSuffix *ngIf="true"
+                                    (click)="clearCircle('maxradius')">
+                                    <mat-icon>clear</mat-icon>
+                                </button>
                             </mat-form-field>
                         </div>
                     </div>
@@ -99,10 +142,10 @@
         </mat-accordion>
 
         <div class="buttons">
-            <button mat-flat-button type="submit">
+            <button mat-flat-button type="button">
                 Reset <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="close"></mat-icon>
             </button>
-            <button mat-raised-button color="primary">
+            <button mat-raised-button type="submit" color="primary">
                 Apply
             </button>
         </div>

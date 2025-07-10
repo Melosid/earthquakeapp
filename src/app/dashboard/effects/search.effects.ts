@@ -14,10 +14,10 @@ export class SearchEffects {
 
     public loadResults$ = createEffect(() => this.actions.pipe(
         ofType(loadResults),
-        switchMap(() => {
-            return this.quakeService.query({} as any).pipe(
+        switchMap(({ criteria }) => {
+            return this.quakeService.query(criteria).pipe(
                 map(data => {
-                    return loadResultsComplete({data})
+                    return loadResultsComplete({ data })
                 }),
                 catchError(() => {
                     return of(loadResultsFailed())

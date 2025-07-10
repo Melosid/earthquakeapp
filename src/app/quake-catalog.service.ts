@@ -65,12 +65,12 @@ export class QuakeCatalogService {
     private readonly httpClient: HttpClient
   ) { }
 
-  public query(criteria: QuakeSearchCriteria) {
+  public query(criteria: QuakeSearchCriteria) {    
     return this.httpClient.get<EarthquakeFeatureCollection>(this.URL, {
       params: {
         format: 'geojson',
-        limit: 50,
-        offset: 1
+        limit: 20000,
+        ...criteria
       }
     })
   }
