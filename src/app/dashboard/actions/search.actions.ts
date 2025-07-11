@@ -56,13 +56,28 @@ export type AlertTableRow = {
     place: string
 }
 
-export const loadResults = createAction(
-    '[Search] load results',
+export const loadSummaryResults = createAction(
+    '[Search] load summary results',
     props<{ criteria: QuakeSearchCriteria }>()
 );
 
-export const loadResultsComplete = createAction(
-    '[Search] load results complete',
+export const loadTable = createAction(
+    '[Search] load table',
+    props<{ criteria: QuakeSearchCriteria }>()
+);
+
+export const loadTableResults = createAction(
+    '[Search] load table results',
+    props<{ criteria: QuakeSearchCriteria }>()
+);
+
+export const loadTableCountComplete = createAction(
+    '[Search] load table count complete',
+    props<{ count: number }>()
+);
+
+export const loadTableResultsComplete = createAction(
+    '[Search] load table results complete',
     props<{ data: EarthquakeFeatureCollection }>()
 );
 
@@ -70,7 +85,6 @@ export const loadResultsSummaryComplete = createAction(
     '[Search] load results summary complete',
     props<{ strongest: EarthquakeFeature[], averageMagnitude: number, frequency: number }>()
 );
-
 
 export const loadResultsFailed = createAction(
     '[Search] load results failed'

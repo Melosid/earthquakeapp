@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { CircleLocationForm, loadResults, QuakeSearchCriteria, QuakeSearchCriteriaForm, RectangleLocationForm } from '../actions/search.actions';
-import { getResults } from '../reducers/search.reducer';
+import { CircleLocationForm, loadSummaryResults, loadTable, QuakeSearchCriteria, QuakeSearchCriteriaForm, RectangleLocationForm } from '../actions/search.actions';
 import { Subscription } from 'rxjs';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DATEPICKER_VALIDATORS } from '@angular/material/datepicker'
 
 enum EarthquakeLocation {
@@ -18,8 +17,6 @@ enum EarthquakeLocation {
 })
 export class SearchComponent implements OnInit, OnDestroy {
   public searchForm: FormGroup<QuakeSearchCriteriaForm>;
-  public offset: number = 1;
-  public limit: number = 50;
   public EarthquakeLocation = EarthquakeLocation;
   public locations = [{ code: EarthquakeLocation.Rectangle, desc: 'Rectangle' }, { code: EarthquakeLocation.Circle, desc: 'Circle' }];
   public selectedLocation: EarthquakeLocation | null = null;
@@ -83,9 +80,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.subcriptions.add(this.store.select(getResults).subscribe((results) => {
-      console.log('results: ', results);
-    }))
+
   }
 
   ngOnDestroy(): void {
@@ -118,7 +113,8 @@ export class SearchComponent implements OnInit, OnDestroy {
       }
 
     }
-    this.store.dispatch(loadResults({ criteria }))
+    this.store.dispatch(loadSummaryResults({ criteria }));
+    this.store.dispatch(loadTable({ criteria }));
   }
 
   clear(field: string) {

@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { EearthquakeOrderBy, loadResults, loadResultsComplete, loadResultsFailed, loadResultsSummaryComplete } from "../actions/search.actions";
+import { EearthquakeOrderBy, loadResultsFailed, loadResultsSummaryComplete, loadSummaryResults, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete } from "../actions/search.actions";
 import { catchError, map, of, switchMap } from "rxjs";
-import { EarthquakeFeature, EarthquakeFeatureCollection, QuakeCatalogService } from "../../quake-catalog.service";
+import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeature, EarthquakeFeatureCollection, QuakeCatalogService } from "../../quake-catalog.service";
 
 
 @Injectable()
@@ -12,12 +12,15 @@ export class SearchEffects {
         private readonly quakeService: QuakeCatalogService,
     ) { }
 
-    public loadResults$ = createEffect(() => this.actions.pipe(
-        ofType(loadResults),
+    public loadTableCount$ = createEffect(() => this.actions.pipe(
+        ofType(loadTable),
         switchMap(({ criteria }) => {
-            return this.quakeService.query(criteria).pipe(
-                map(data => {
-                    return loadResultsComplete({ data })
+            return this.quakeService.count(criteria).pipe(
+                switchMap(({ count }) => {
+                    return [
+                        loadTableCountComplete({ count }),
+                        loadTableResults({ criteria: { ...criteria, limit: ALERT_TABLE_PAGE_SIZE, offset: 1 } })
+                    ]
                 }),
                 catchError(() => {
                     return of(loadResultsFailed())
@@ -26,8 +29,22 @@ export class SearchEffects {
         })
     ))
 
-    public loadResultsSummary$ = createEffect(() => this.actions.pipe(
-        ofType(loadResults),
+    public loadTableResults$ = createEffect(() => this.actions.pipe(
+        ofType(loadTableResults),
+        switchMap(({ criteria }) => {
+            return this.quakeService.query(criteria).pipe(
+                map(data => {
+                    return loadTableResultsComplete({ data })
+                }),
+                catchError(() => {
+                    return of(loadResultsFailed())
+                })
+            )
+        })
+    ))
+
+    public loadSummaryResults$ = createEffect(() => this.actions.pipe(
+        ofType(loadSummaryResults),
         switchMap(({ criteria }) => {
             return this.quakeService.query({ ...criteria, orderby: EearthquakeOrderBy.MAGNITUDE }).pipe(
                 map(data => {

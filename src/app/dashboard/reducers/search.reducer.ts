@@ -1,9 +1,12 @@
 import { createFeature, createFeatureSelector, createReducer, createSelector, on } from "@ngrx/store";
-import { loadResultsComplete, loadResultsSummaryComplete } from "../actions/search.actions";
+import { loadResultsSummaryComplete, loadTableCountComplete, loadTableResults, loadTableResultsComplete, QuakeSearchCriteria } from "../actions/search.actions";
 import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 
 export interface SearchState {
     collection: EarthquakeFeatureCollection | null;
+    tableData: EarthquakeFeatureCollection | null;
+    tableCriteria: QuakeSearchCriteria;
+    tableTotalCount: number;
     strongest: EarthquakeFeature[];
     averageMagnitude: number;
     frequency: number;
@@ -11,16 +14,31 @@ export interface SearchState {
 
 const initialState: SearchState = {
     collection: null,
+    tableData: null,
+    tableCriteria: {},
+    tableTotalCount: 0,
     strongest: [],
     averageMagnitude: 0,
     frequency: 0,
 };
 
 export const searchReducer = createReducer(initialState,
-    on(loadResultsComplete, (state, { data }) => {
+    on(loadTableCountComplete, (state, { count }) => {
         return {
             ...state,
-            collection: data
+            tableTotalCount: count
+        }
+    }),
+    on(loadTableResults, (state, { criteria }) => {
+        return {
+            ...state,
+            tableCriteria: criteria
+        }
+    }),
+    on(loadTableResultsComplete, (state, { data }) => {
+        return {
+            ...state,
+            tableData: data
         }
     }),
     on(loadResultsSummaryComplete, (state, { strongest, averageMagnitude, frequency }) => {
@@ -41,5 +59,11 @@ export const searchFeature = createFeature({
 export const searchState = createFeatureSelector<SearchState>('search');
 
 export const getResults = createSelector(searchState, (state: SearchState) => state.collection);
+
+export const getTableData = createSelector(searchState, (state: SearchState) => state.tableData);
+
+export const getTableCriteria = createSelector(searchState, (state: SearchState) => state.tableCriteria);
+
+export const getTableTotalCount = createSelector(searchState, (state: SearchState) => state.tableTotalCount);
 
 export const getResultsSummary = createSelector(searchState, (state: SearchState) => ({ strongest: state.strongest, averageMagnitude: state.averageMagnitude, frequency: state.frequency }));

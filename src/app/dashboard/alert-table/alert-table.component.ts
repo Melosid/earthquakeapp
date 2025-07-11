@@ -1,9 +1,9 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
-import { getResults } from '../reducers/search.reducer';
-import { EarthquakeFeatureCollection } from '../../quake-catalog.service';
-import { AlertTableRow } from '../actions/search.actions';
+import { getTableCriteria, getTableData, getTableTotalCount } from '../reducers/search.reducer';
+import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeatureCollection } from '../../quake-catalog.service';
+import { AlertTableRow, loadTableResults, QuakeSearchCriteria } from '../actions/search.actions';
 import { Sort } from '@angular/material/sort';
 
 @Component({
@@ -15,6 +15,10 @@ export class AlertTableComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['name', 'alert', 'date', 'magnitude', 'place'];
   public dataSource: AlertTableRow[] = [];
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
+
+  private offset = 1;
+  private count = 0;
+  private criteria: QuakeSearchCriteria = {};
   private subcriptions = new Subscription();
 
   constructor(
@@ -22,16 +26,32 @@ export class AlertTableComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    this.subcriptions.add(this.store.select(getResults).subscribe((data) => {
+    this.subcriptions.add(this.store.select(getTableData).subscribe((data) => {
       if (data) {
         console.log('data table: ', data);
-        this.dataSource = this.toTableData(data)
+        this.offset = data.metadata.offset;
+        this.dataSource = [...this.dataSource, ...this.toTableData(data)];
+        console.log('datasource: ', this.dataSource);
+        console.log('offset: ', this.offset);
       }
-    }))
+    }));
+    this.subcriptions.add(this.store.select(getTableCriteria).subscribe((criteria) => {
+      if (criteria) {
+        console.log('data criteria: ', criteria);
+        this.criteria = criteria;
+      }
+    }));
+    // this updates when new search is applied from the filters
+    this.subcriptions.add(this.store.select(getTableTotalCount).subscribe((count) => {
+      console.log('data count: ', count);
+      this.count = count;
+      this.offset = 1;
+      this.dataSource = [];
+    }));
   }
 
-  toTableData(collection: EarthquakeFeatureCollection) {
-    return collection.features.map(e => {
+  toTableData(data: EarthquakeFeatureCollection) {
+    return data.features.map(e => {
       return {
         name: e.properties.title,
         alert: e.properties.alert,
@@ -48,7 +68,9 @@ export class AlertTableComponent implements OnInit, OnDestroy {
 
     if (atBottom) {
       console.log('Scrolled to the bottom!');
-      // You can emit an event, call a method, load more data, etc.
+      if (this.offset + ALERT_TABLE_PAGE_SIZE < this.count) {
+        this.store.dispatch(loadTableResults({ criteria: { ...this.criteria, offset: this.offset + ALERT_TABLE_PAGE_SIZE, limit: ALERT_TABLE_PAGE_SIZE } }))
+      }
     }
   }
 

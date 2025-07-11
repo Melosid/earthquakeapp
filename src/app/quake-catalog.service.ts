@@ -18,6 +18,12 @@ export type EarthquakeFeatureCollection = {
   bbox: [number, number, number, number, number, number];
 };
 
+export type EarthquakeCount = {
+  count: number;
+  maxAllowed: number;
+};
+
+
 export type EarthquakeFeature = {
   type: "Feature";
   properties: {
@@ -55,21 +61,34 @@ export type EarthquakeFeature = {
   id: string;
 };
 
+export const ALERT_TABLE_PAGE_SIZE = 50;
+
 @Injectable({
   providedIn: 'root'
 })
 export class QuakeCatalogService {
-  private URL = 'https://earthquake.usgs.gov/fdsnws/event/1/query';
+  private URL = 'https://earthquake.usgs.gov/fdsnws/event/1';
+  private QUERY_URL = this.URL + '/query';
+  private COUNT_URL = this.URL + '/count';
 
   constructor(
     private readonly httpClient: HttpClient
   ) { }
 
   public query(criteria: QuakeSearchCriteria) {
-    return this.httpClient.get<EarthquakeFeatureCollection>(this.URL, {
+    return this.httpClient.get<EarthquakeFeatureCollection>(this.QUERY_URL, {
       params: {
         format: 'geojson',
         limit: 20000,
+        ...criteria
+      }
+    })
+  }
+
+  public count(criteria: QuakeSearchCriteria) {
+    return this.httpClient.get<EarthquakeCount>(this.COUNT_URL, {
+      params: {
+        format: 'geojson',
         ...criteria
       }
     })
