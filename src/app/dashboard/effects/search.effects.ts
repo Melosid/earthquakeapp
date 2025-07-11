@@ -12,19 +12,19 @@ export class SearchEffects {
         private readonly quakeService: QuakeCatalogService,
     ) { }
 
-    // public loadResults$ = createEffect(() => this.actions.pipe(
-    //     ofType(loadResults),
-    //     switchMap(({ criteria }) => {
-    //         return this.quakeService.query(criteria).pipe(
-    //             map(data => {
-    //                 return loadResultsComplete({ data })
-    //             }),
-    //             catchError(() => {
-    //                 return of(loadResultsFailed())
-    //             })
-    //         )
-    //     })
-    // ))
+    public loadResults$ = createEffect(() => this.actions.pipe(
+        ofType(loadResults),
+        switchMap(({ criteria }) => {
+            return this.quakeService.query(criteria).pipe(
+                map(data => {
+                    return loadResultsComplete({ data })
+                }),
+                catchError(() => {
+                    return of(loadResultsFailed())
+                })
+            )
+        })
+    ))
 
     public loadResultsSummary$ = createEffect(() => this.actions.pipe(
         ofType(loadResults),

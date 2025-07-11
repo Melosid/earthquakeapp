@@ -31,7 +31,7 @@ export type EarthquakeFeature = {
     felt: number | null;
     cdi: number | null;
     mmi: number | null;
-    alert: string | null;
+    alert: string;
     status: string;
     tsunami: number;
     sig: number;

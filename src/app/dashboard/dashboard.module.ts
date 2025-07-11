@@ -19,6 +19,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
 import { DrawerComponent } from './drawer/drawer.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -48,6 +49,7 @@ import { AlertTableComponent } from './alert-table/alert-table.component';
     MatDividerModule,
     MatCardModule,
     MatTableModule,
+    MatSortModule,
     MatSidenavModule,
     BrowserAnimationsModule,
     StoreModule.forFeature(searchFeature),

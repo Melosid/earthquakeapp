@@ -48,6 +48,14 @@ export interface QuakeSearchCriteria {
     orderby?: EearthquakeOrderBy,
 }
 
+export type AlertTableRow = {
+    name: string,
+    alert: string,
+    date: string,
+    magnitude: string,
+    place: string
+}
+
 export const loadResults = createAction(
     '[Search] load results',
     props<{ criteria: QuakeSearchCriteria }>()
