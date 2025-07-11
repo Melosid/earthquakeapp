@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
-import { getTableCriteria, getTableData, getTableTotalCount } from '../reducers/search.reducer';
+import { getTableCriteria, getTableData, getTableTimestamp, getTableTotalCount } from '../reducers/search.reducer';
 import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeatureCollection } from '../../quake-catalog.service';
 import { AlertTableRow, loadTableResults, QuakeSearchCriteria } from '../actions/search.actions';
 import { Sort } from '@angular/material/sort';
@@ -41,13 +41,17 @@ export class AlertTableComponent implements OnInit, OnDestroy {
         this.criteria = criteria;
       }
     }));
-    // this updates when new search is applied from the filters
     this.subcriptions.add(this.store.select(getTableTotalCount).subscribe((count) => {
       console.log('data count: ', count);
       this.count = count;
+    }));
+    // this updates when new search is applied from the filters
+    this.subcriptions.add(this.store.select(getTableTimestamp).subscribe((timestamp) => {
+      console.log('data timestamp: ', timestamp);
       this.offset = 1;
       this.dataSource = [];
     }));
+
   }
 
   toTableData(data: EarthquakeFeatureCollection) {
@@ -75,6 +79,7 @@ export class AlertTableComponent implements OnInit, OnDestroy {
   }
 
   announceSortChange(sortState: Sort) {
+    console.log('sortState: ', sortState);
 
   }
 

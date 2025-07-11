@@ -1,5 +1,5 @@
 import { createFeature, createFeatureSelector, createReducer, createSelector, on } from "@ngrx/store";
-import { loadResultsSummaryComplete, loadTableCountComplete, loadTableResults, loadTableResultsComplete, QuakeSearchCriteria } from "../actions/search.actions";
+import { loadResultsSummaryComplete, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, QuakeSearchCriteria } from "../actions/search.actions";
 import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 
 export interface SearchState {
@@ -7,6 +7,7 @@ export interface SearchState {
     tableData: EarthquakeFeatureCollection | null;
     tableCriteria: QuakeSearchCriteria;
     tableTotalCount: number;
+    tableTimestamp: number;
     strongest: EarthquakeFeature[];
     averageMagnitude: number;
     frequency: number;
@@ -17,12 +18,19 @@ const initialState: SearchState = {
     tableData: null,
     tableCriteria: {},
     tableTotalCount: 0,
+    tableTimestamp: 0,
     strongest: [],
     averageMagnitude: 0,
     frequency: 0,
 };
 
 export const searchReducer = createReducer(initialState,
+    on(loadTable, (state) => {
+        return {
+            ...state,
+            tableTimestamp: Date.now()
+        }
+    }),
     on(loadTableCountComplete, (state, { count }) => {
         return {
             ...state,
@@ -59,6 +67,8 @@ export const searchFeature = createFeature({
 export const searchState = createFeatureSelector<SearchState>('search');
 
 export const getResults = createSelector(searchState, (state: SearchState) => state.collection);
+
+export const getTableTimestamp = createSelector(searchState, (state: SearchState) => state.tableTimestamp);
 
 export const getTableData = createSelector(searchState, (state: SearchState) => state.tableData);
 
