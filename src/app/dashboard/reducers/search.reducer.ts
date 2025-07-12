@@ -1,5 +1,5 @@
 import { createFeature, createFeatureSelector, createReducer, createSelector, on } from "@ngrx/store";
-import { loadResultsSummaryComplete, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, QuakeSearchCriteria } from "../actions/search.actions";
+import { EearthquakeOrderBy, loadResultsSummaryComplete, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, QuakeSearchCriteria, setTableOrderby } from "../actions/search.actions";
 import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 
 export interface SearchState {
@@ -8,6 +8,7 @@ export interface SearchState {
     tableCriteria: QuakeSearchCriteria;
     tableTotalCount: number;
     tableTimestamp: number;
+    tableOrderby: EearthquakeOrderBy;
     strongest: EarthquakeFeature[];
     averageMagnitude: number;
     frequency: number;
@@ -19,6 +20,7 @@ const initialState: SearchState = {
     tableCriteria: {},
     tableTotalCount: 0,
     tableTimestamp: 0,
+    tableOrderby: EearthquakeOrderBy.TIME,
     strongest: [],
     averageMagnitude: 0,
     frequency: 0,
@@ -29,6 +31,12 @@ export const searchReducer = createReducer(initialState,
         return {
             ...state,
             tableTimestamp: Date.now()
+        }
+    }),
+    on(setTableOrderby, (state, { orderby }) => {
+        return {
+            ...state,
+            tableOrderby: orderby
         }
     }),
     on(loadTableCountComplete, (state, { count }) => {
@@ -71,6 +79,8 @@ export const getResults = createSelector(searchState, (state: SearchState) => st
 export const getTableTimestamp = createSelector(searchState, (state: SearchState) => state.tableTimestamp);
 
 export const getTableData = createSelector(searchState, (state: SearchState) => state.tableData);
+
+export const getTableOrderby = createSelector(searchState, (state: SearchState) => state.tableOrderby);
 
 export const getTableCriteria = createSelector(searchState, (state: SearchState) => state.tableCriteria);
 

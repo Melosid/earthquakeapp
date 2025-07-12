@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
 import { getTableCriteria, getTableData, getTableTimestamp, getTableTotalCount } from '../reducers/search.reducer';
 import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeatureCollection } from '../../quake-catalog.service';
-import { AlertTableRow, loadTableResults, QuakeSearchCriteria } from '../actions/search.actions';
+import { AlertTableRow, AlterTableColumns, EearthquakeOrderBy, loadTable, loadTableResults, QuakeSearchCriteria, setTableOrderby } from '../actions/search.actions';
 import { Sort } from '@angular/material/sort';
 
 @Component({
@@ -12,7 +12,7 @@ import { Sort } from '@angular/material/sort';
   styleUrl: './alert-table.component.scss'
 })
 export class AlertTableComponent implements OnInit, OnDestroy {
-  displayedColumns: string[] = ['name', 'alert', 'date', 'magnitude', 'place'];
+  displayedColumns: string[] = [AlterTableColumns.NAME, AlterTableColumns.ALERT, AlterTableColumns.DATE, AlterTableColumns.MAGNITUDE, AlterTableColumns.PLACE];
   public dataSource: AlertTableRow[] = [];
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
 
@@ -79,8 +79,30 @@ export class AlertTableComponent implements OnInit, OnDestroy {
   }
 
   announceSortChange(sortState: Sort) {
+    let orderby = EearthquakeOrderBy.TIME;
     console.log('sortState: ', sortState);
-
+    if (sortState.active === AlterTableColumns.DATE) {
+      if (sortState.direction === 'desc') {
+        orderby = EearthquakeOrderBy.TIME;
+      } else if (sortState.direction === 'asc') {
+        orderby = EearthquakeOrderBy.TIME_ASC;
+      }
+    } else if (sortState.active === AlterTableColumns.MAGNITUDE) {
+      if (sortState.direction === 'desc') {
+        orderby = EearthquakeOrderBy.MAGNITUDE;
+      } else if (sortState.direction === 'asc') {
+        orderby = EearthquakeOrderBy.MAGNITUDE_ASC;
+      }
+    }
+    this.offset = 1;
+    this.dataSource = [];
+    const criteria = {
+      ...this.criteria,
+      orderby
+    }
+    delete criteria.limit;
+    this.store.dispatch(setTableOrderby({ orderby }))
+    this.store.dispatch(loadTable({ criteria }));
   }
 
   ngOnDestroy(): void {

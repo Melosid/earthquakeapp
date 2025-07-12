@@ -9,6 +9,14 @@ export enum EearthquakeOrderBy {
     MAGNITUDE_ASC = 'magnitude-asc'
 }
 
+export enum AlterTableColumns {
+    NAME = 'name',
+    ALERT = 'alert',
+    DATE = 'date',
+    MAGNITUDE = 'magnitude',
+    PLACE = 'place'
+}
+
 export interface RectangleLocationForm {
     minlatitude: FormControl<number | null>,
     minlongitude: FormControl<number | null>,
@@ -88,4 +96,9 @@ export const loadResultsSummaryComplete = createAction(
 
 export const loadResultsFailed = createAction(
     '[Search] load results failed'
+);
+
+export const setTableOrderby = createAction(
+    '[Search] set table orderby',
+    props<{ orderby: EearthquakeOrderBy }>()
 );

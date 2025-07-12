@@ -1,25 +1,29 @@
 import { Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { EearthquakeOrderBy, loadResultsFailed, loadResultsSummaryComplete, loadSummaryResults, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete } from "../actions/search.actions";
-import { catchError, map, of, switchMap } from "rxjs";
+import { catchError, map, of, switchMap, withLatestFrom } from "rxjs";
 import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeature, EarthquakeFeatureCollection, QuakeCatalogService } from "../../quake-catalog.service";
+import { getTableOrderby } from "../reducers/search.reducer";
+import { Store } from "@ngrx/store";
 
 
 @Injectable()
 export class SearchEffects {
     constructor(
         private readonly actions: Actions,
+        private readonly store: Store,
         private readonly quakeService: QuakeCatalogService,
     ) { }
 
-    public loadTableCount$ = createEffect(() => this.actions.pipe(
+    public loadTable$ = createEffect(() => this.actions.pipe(
         ofType(loadTable),
-        switchMap(({ criteria }) => {
+        withLatestFrom(this.store.select(getTableOrderby)),
+        switchMap(([{criteria}, orderby]) => {
             return this.quakeService.count(criteria).pipe(
                 switchMap(({ count }) => {
                     return [
                         loadTableCountComplete({ count }),
-                        loadTableResults({ criteria: { ...criteria, limit: ALERT_TABLE_PAGE_SIZE, offset: 1 } })
+                        loadTableResults({ criteria: { ...criteria, limit: ALERT_TABLE_PAGE_SIZE, offset: 1, orderby } })
                     ]
                 }),
                 catchError(() => {
