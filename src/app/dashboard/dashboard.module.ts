@@ -25,6 +25,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { SummaryComponent } from './summary/summary.component';
 import { AlertTableComponent } from './alert-table/alert-table.component';
+import { EarthquakeFrequencyChartComponent } from './charts/earthquake-frequency-chart/earthquake-frequency-chart.component';
 
 @NgModule({
   declarations: [
@@ -32,7 +33,8 @@ import { AlertTableComponent } from './alert-table/alert-table.component';
     DrawerComponent,
     DashboardComponent,
     SummaryComponent,
-    AlertTableComponent
+    AlertTableComponent,
+    EarthquakeFrequencyChartComponent
   ],
   imports: [
     CommonModule,

@@ -1,12 +1,12 @@
 table {
-    width: 100%;
+  width: 100%;
 }
 
 .title {
-    font-weight: 500;
+  font-weight: 500;
 }
 
 .table-container {
-  height: 400px; /* Set your desired height */
+  max-height: 400px;
   overflow-y: auto;
 }

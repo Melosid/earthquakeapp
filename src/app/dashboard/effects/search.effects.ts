@@ -18,7 +18,7 @@ export class SearchEffects {
     public loadTable$ = createEffect(() => this.actions.pipe(
         ofType(loadTable),
         withLatestFrom(this.store.select(getTableOrderby)),
-        switchMap(([{criteria}, orderby]) => {
+        switchMap(([{ criteria }, orderby]) => {
             return this.quakeService.count(criteria).pipe(
                 switchMap(({ count }) => {
                     return [
@@ -55,13 +55,21 @@ export class SearchEffects {
                     const count = data.metadata.count;
                     const strongest = data.features.slice(0, 3);
                     let totalMag = 0;
+                    const groupedByDay: { [key: string]: EarthquakeFeature[] } = {};
                     for (let index = 0; index < data.features.length; index++) {
                         const quake = data.features[index];
                         totalMag += quake.properties.mag;
+
+                        const dateKey = new Date(quake.properties.time).toISOString().split('T')[0];
+
+                        if (!groupedByDay[dateKey]) {
+                            groupedByDay[dateKey] = [];
+                        }
+
+                        groupedByDay[dateKey].push(quake);
                     }
                     const averageMagnitude = totalMag / count;
-                    // TODO make this dynamic
-                    const frequency = 0;
+                    const frequency = this.frequencyPerDay(data);
                     return loadResultsSummaryComplete({ strongest, averageMagnitude, frequency })
                 }),
                 catchError(() => {
@@ -71,39 +79,28 @@ export class SearchEffects {
         })
     ))
 
-    private groupByDay(data: EarthquakeFeatureCollection) {
-        const groupedByDay = data.features.reduce((acc: any, item) => {
-            // Extract just the date part (YYYY-MM-DD)
-            const dateKey = new Date(item.properties.time).toISOString().split('T')[0];
+    private frequencyPerDay(collection: EarthquakeFeatureCollection) {
+        let frequency: { date: string, count: number }[] = [];
+        const groupedByDay: { [key: string]: number } = {};
+        for (let index = 0; index < collection.features.length; index++) {
+            const quake = collection.features[index];
+            const dateKey = new Date(quake.properties.time).toISOString().split('T')[0];
 
-            if (!acc[dateKey]) {
-                acc[dateKey] = [];
+            if (!groupedByDay[dateKey]) {
+                groupedByDay[dateKey] = 0;
             }
 
-            acc[dateKey].push(item);
-            return acc;
-        }, {});
-        console.log('groupedByDay: ', groupedByDay);
-        return groupedByDay;
-    }
-
-    private frequencyPerDay(groupedByDay: { [key: string]: [EarthquakeFeature] }) {
-        const acc: { [key: string]: number } = {};
-        for (const key in groupedByDay) {
-            acc[key] = groupedByDay[key].length;
+            groupedByDay[dateKey]++;
         }
-        console.log('frequencyPerDay: ', acc);
-        return acc;
 
-    }
-
-    private getAverageMagnitude(groupedByDay: { [key: string]: [EarthquakeFeature] }) {
-        const acc: { [key: string]: number } = {};
-        for (const key in groupedByDay) {
-            acc[key] = groupedByDay[key].length;
-        }
-        console.log('frequencyPerDay: ', acc);
-        return acc;
-
+        frequency = Object.entries(groupedByDay).map(([date, count]) => {
+            return {
+                date,
+                count
+            }
+        }).sort((a, b) => {
+            return new Date(a.date).valueOf() - new Date(b.date).valueOf();
+        })
+        return frequency;
     }
 } 

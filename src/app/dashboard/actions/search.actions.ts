@@ -91,7 +91,7 @@ export const loadTableResultsComplete = createAction(
 
 export const loadResultsSummaryComplete = createAction(
     '[Search] load results summary complete',
-    props<{ strongest: EarthquakeFeature[], averageMagnitude: number, frequency: number }>()
+    props<{ strongest: EarthquakeFeature[], averageMagnitude: number, frequency: { date: string, count: number }[] }>()
 );
 
 export const loadResultsFailed = createAction(

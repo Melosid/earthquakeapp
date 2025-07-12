@@ -11,7 +11,7 @@ export interface SearchState {
     tableOrderby: EearthquakeOrderBy;
     strongest: EarthquakeFeature[];
     averageMagnitude: number;
-    frequency: number;
+    frequency: {date: string; count: number}[];
 }
 
 const initialState: SearchState = {
@@ -23,7 +23,7 @@ const initialState: SearchState = {
     tableOrderby: EearthquakeOrderBy.TIME,
     strongest: [],
     averageMagnitude: 0,
-    frequency: 0,
+    frequency: [],
 };
 
 export const searchReducer = createReducer(initialState,
