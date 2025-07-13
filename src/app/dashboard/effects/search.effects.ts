@@ -113,4 +113,8 @@ export class SearchEffects {
 
         return frequency;
     }
+
+    private magnitudeDistribution(collection: EarthquakeFeatureCollection) {
+        
+    }
 } 
