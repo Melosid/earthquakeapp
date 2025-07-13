@@ -55,18 +55,9 @@ export class SearchEffects {
                     const count = data.metadata.count;
                     const strongest = data.features.slice(0, 3);
                     let totalMag = 0;
-                    const groupedByDay: { [key: string]: EarthquakeFeature[] } = {};
                     for (let index = 0; index < data.features.length; index++) {
                         const quake = data.features[index];
                         totalMag += quake.properties.mag;
-
-                        const dateKey = new Date(quake.properties.time).toISOString().split('T')[0];
-
-                        if (!groupedByDay[dateKey]) {
-                            groupedByDay[dateKey] = [];
-                        }
-
-                        groupedByDay[dateKey].push(quake);
                     }
                     const averageMagnitude = totalMag / count;
                     const frequency = this.frequencyPerDay(data);
@@ -79,8 +70,19 @@ export class SearchEffects {
         })
     ))
 
+    private getDatesInRange(startDate: Date, endDate: Date) {
+        const dates = [];
+        let currentDate = new Date(startDate);
+
+        while (currentDate.valueOf() <= endDate.valueOf()) {
+            dates.push(new Date(currentDate).toISOString().split('T')[0]);
+            currentDate.setDate(currentDate.getDate() + 1);
+        }
+
+        return dates;
+    }
+
     private frequencyPerDay(collection: EarthquakeFeatureCollection) {
-        let frequency: { date: string, count: number }[] = [];
         const groupedByDay: { [key: string]: number } = {};
         for (let index = 0; index < collection.features.length; index++) {
             const quake = collection.features[index];
@@ -92,15 +94,23 @@ export class SearchEffects {
 
             groupedByDay[dateKey]++;
         }
+        const timeArray = collection.features.map(({ properties }) => properties.time);
+        const minValue = Math.min(...timeArray);
+        const maxValue = Math.max(...timeArray);
 
-        frequency = Object.entries(groupedByDay).map(([date, count]) => {
-            return {
-                date,
-                count
+        let frequency: { date: string, count: number }[] = [];
+
+        const datesInRange = this.getDatesInRange(new Date(minValue), new Date(maxValue))
+        for (let index = 0; index < datesInRange.length; index++) {
+            const date = datesInRange[index];
+
+            if (groupedByDay[date as any]) {
+                frequency.push({ date, count: groupedByDay[date as any] });
+            } else {
+                frequency.push({ date, count: 0 });
             }
-        }).sort((a, b) => {
-            return new Date(a.date).valueOf() - new Date(b.date).valueOf();
-        })
+        }
+
         return frequency;
     }
 } 

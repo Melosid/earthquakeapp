@@ -79,7 +79,7 @@ export class EarthquakeFrequencyChartComponent implements AfterViewInit {
         }],
         series: [
           {
-            name: 'year',
+            name: 'day',
             type: 'line',
             smooth: true,
             symbol: 'none',
