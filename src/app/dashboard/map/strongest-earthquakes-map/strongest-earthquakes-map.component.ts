@@ -3,6 +3,7 @@ import { Store } from '@ngrx/store';
 import * as L from 'leaflet';
 import { Subscription } from 'rxjs';
 import { getResultsSummary } from '../../reducers/search.reducer';
+import { EarthquakeFeature } from '../../../quake-catalog.service';
 
 @Component({
   selector: 'app-strongest-earthquakes-map',
@@ -33,9 +34,31 @@ export class StrongestEarthquakesMapComponent implements OnInit, AfterViewInit {
       if (strongest) {
         console.log('strongest: ', strongest);
         this.layerGroup.clearLayers();
-        const layer = L.geoJSON(strongest);
+        const layer = L.geoJSON(strongest, {
+          pointToLayer: this.pointToLayer,
+          onEachFeature: this.onEachFeature
+        });
         this.layerGroup.addLayer(layer);
       }
     }));
   }
+
+  private pointToLayer(feature: EarthquakeFeature, latlng: L.LatLng) {
+    const geojsonMarkerOptions = {
+      radius: 8,
+      fillColor: "#ff7800",
+      color: "#000",
+      weight: 1,
+      opacity: 1,
+      fillOpacity: 0.8
+    };
+    return L.circleMarker(latlng, geojsonMarkerOptions);
+  }
+
+  private onEachFeature(feature: EarthquakeFeature, layer: L.Layer) {
+    if (feature.properties.title) {
+      layer.bindPopup(feature.properties.title);
+    }
+  }
+
 }
