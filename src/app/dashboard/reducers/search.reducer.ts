@@ -1,5 +1,5 @@
 import { createFeature, createFeatureSelector, createReducer, createSelector, on } from "@ngrx/store";
-import { EearthquakeOrderBy, loadResultsSummaryComplete, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, QuakeSearchCriteria, setTableOrderby } from "../actions/search.actions";
+import { EearthquakeOrderBy, FrequencyPerDay, loadResultsSummaryComplete, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, MagnitudeDistribution, QuakeSearchCriteria, setTableOrderby } from "../actions/search.actions";
 import { EarthquakeFeature, EarthquakeFeatureCollection } from "../../quake-catalog.service";
 
 export interface SearchState {
@@ -11,7 +11,8 @@ export interface SearchState {
     tableOrderby: EearthquakeOrderBy;
     strongest: EarthquakeFeature[];
     averageMagnitude: number;
-    frequency: {date: string; count: number}[];
+    frequency: FrequencyPerDay[];
+    magnitudeDistribution: MagnitudeDistribution;
 }
 
 const initialState: SearchState = {
@@ -24,6 +25,7 @@ const initialState: SearchState = {
     strongest: [],
     averageMagnitude: 0,
     frequency: [],
+    magnitudeDistribution: [],
 };
 
 export const searchReducer = createReducer(initialState,
@@ -57,12 +59,13 @@ export const searchReducer = createReducer(initialState,
             tableData: data
         }
     }),
-    on(loadResultsSummaryComplete, (state, { strongest, averageMagnitude, frequency }) => {
+    on(loadResultsSummaryComplete, (state, { strongest, averageMagnitude, frequency, magnitudeDistribution }) => {
         return {
             ...state,
             strongest,
             averageMagnitude,
-            frequency
+            frequency,
+            magnitudeDistribution
         }
     })
 )
@@ -86,4 +89,4 @@ export const getTableCriteria = createSelector(searchState, (state: SearchState)
 
 export const getTableTotalCount = createSelector(searchState, (state: SearchState) => state.tableTotalCount);
 
-export const getResultsSummary = createSelector(searchState, (state: SearchState) => ({ strongest: state.strongest, averageMagnitude: state.averageMagnitude, frequency: state.frequency }));
+export const getResultsSummary = createSelector(searchState, (state: SearchState) => ({ strongest: state.strongest, averageMagnitude: state.averageMagnitude, frequency: state.frequency, magnitudeDistribution: state.magnitudeDistribution }));

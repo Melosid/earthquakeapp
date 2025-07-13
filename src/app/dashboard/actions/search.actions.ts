@@ -64,6 +64,16 @@ export type AlertTableRow = {
     place: string
 }
 
+export type FrequencyPerDay = {
+    date: string,
+    count: number,
+}
+
+export type MagnitudeDistribution = {
+    mag: string,
+    count: number,
+}[]
+
 export const loadSummaryResults = createAction(
     '[Search] load summary results',
     props<{ criteria: QuakeSearchCriteria }>()
@@ -91,7 +101,7 @@ export const loadTableResultsComplete = createAction(
 
 export const loadResultsSummaryComplete = createAction(
     '[Search] load results summary complete',
-    props<{ strongest: EarthquakeFeature[], averageMagnitude: number, frequency: { date: string, count: number }[] }>()
+    props<{ strongest: EarthquakeFeature[], averageMagnitude: number, frequency: FrequencyPerDay[], magnitudeDistribution: MagnitudeDistribution }>()
 );
 
 export const loadResultsFailed = createAction(

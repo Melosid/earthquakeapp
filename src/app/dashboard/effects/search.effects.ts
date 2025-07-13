@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { EearthquakeOrderBy, loadResultsFailed, loadResultsSummaryComplete, loadSummaryResults, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete } from "../actions/search.actions";
+import { EearthquakeOrderBy, FrequencyPerDay, loadResultsFailed, loadResultsSummaryComplete, loadSummaryResults, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, MagnitudeDistribution } from "../actions/search.actions";
 import { catchError, map, of, switchMap, withLatestFrom } from "rxjs";
 import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeature, EarthquakeFeatureCollection, QuakeCatalogService } from "../../quake-catalog.service";
 import { getTableOrderby } from "../reducers/search.reducer";
@@ -61,7 +61,9 @@ export class SearchEffects {
                     }
                     const averageMagnitude = totalMag / count;
                     const frequency = this.frequencyPerDay(data);
-                    return loadResultsSummaryComplete({ strongest, averageMagnitude, frequency })
+                    const magnitudeDistribution = this.magnitudeDistribution(data);
+                    
+                    return loadResultsSummaryComplete({ strongest, averageMagnitude, frequency, magnitudeDistribution })
                 }),
                 catchError(() => {
                     return of(loadResultsFailed())
@@ -98,14 +100,14 @@ export class SearchEffects {
         const minValue = Math.min(...timeArray);
         const maxValue = Math.max(...timeArray);
 
-        let frequency: { date: string, count: number }[] = [];
+        let frequency: FrequencyPerDay[] = [];
 
         const datesInRange = this.getDatesInRange(new Date(minValue), new Date(maxValue))
         for (let index = 0; index < datesInRange.length; index++) {
             const date = datesInRange[index];
 
-            if (groupedByDay[date as any]) {
-                frequency.push({ date, count: groupedByDay[date as any] });
+            if (groupedByDay[date]) {
+                frequency.push({ date, count: groupedByDay[date] });
             } else {
                 frequency.push({ date, count: 0 });
             }
@@ -115,6 +117,26 @@ export class SearchEffects {
     }
 
     private magnitudeDistribution(collection: EarthquakeFeatureCollection) {
-        
+        const groupedMagnitude: { [key: string]: number } = {};
+        for (let index = 0; index < collection.features.length; index++) {
+            const quake = collection.features[index];
+            const mag = Math.floor(quake.properties.mag);
+
+            if (!groupedMagnitude[mag]) {
+                groupedMagnitude[mag] = 0;
+            }
+
+            groupedMagnitude[mag]++;
+        }
+
+        let distribution: MagnitudeDistribution = Object.entries(groupedMagnitude).map(([mag, count]) => {
+            return {
+                mag,
+                count
+            }
+        }).sort((a, b) => {
+            return parseInt(a.mag) - parseInt(b.mag);
+        });
+        return distribution;
     }
 } 

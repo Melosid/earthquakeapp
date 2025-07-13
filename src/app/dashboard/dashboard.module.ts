@@ -26,6 +26,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { SummaryComponent } from './summary/summary.component';
 import { AlertTableComponent } from './alert-table/alert-table.component';
 import { EarthquakeFrequencyChartComponent } from './charts/earthquake-frequency-chart/earthquake-frequency-chart.component';
+import { EarthquakeMagnitudeDistributionChartComponent } from './charts/earthquake-magnitude-distribution-chart/earthquake-magnitude-distribution-chart.component';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { EarthquakeFrequencyChartComponent } from './charts/earthquake-frequency
     DashboardComponent,
     SummaryComponent,
     AlertTableComponent,
-    EarthquakeFrequencyChartComponent
+    EarthquakeFrequencyChartComponent,
+    EarthquakeMagnitudeDistributionChartComponent
   ],
   imports: [
     CommonModule,

@@ -3,6 +3,7 @@ import { Store } from '@ngrx/store';
 import * as echarts from "echarts";
 import { Subscription } from 'rxjs';
 import { getResultsSummary } from '../../reducers/search.reducer';
+import { FrequencyPerDay } from '../../actions/search.actions';
 
 @Component({
   selector: 'app-earthquake-frequency-chart',
@@ -10,7 +11,7 @@ import { getResultsSummary } from '../../reducers/search.reducer';
   styleUrl: './earthquake-frequency-chart.component.scss'
 })
 export class EarthquakeFrequencyChartComponent implements AfterViewInit {
-  frequency: { date: string, count: number }[] = [];
+  frequency: FrequencyPerDay[] = [];
   @ViewChild('lineChart') lineChart!: ElementRef;
 
   private subcriptions = new Subscription();
