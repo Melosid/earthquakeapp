@@ -1,6 +1,6 @@
 ## A short description
 
-App has four main parts:
+Main components:
 - **Search component**
     - Filter based on date range, magnitude range, geographic location (rectangular or circle)
     - Uses reactive forms
@@ -28,6 +28,10 @@ App uses:
 - **Echarts**
     - to generate line chart to earthquake frequency
     - to generate pie chart for magnitude distribution
+
+Screenshots:
+![Filters and Map](image.png)
+![Charts](image-1.png)
 
 Stuff I'd like to add but didn't have the time:
 - **Unit testing**
