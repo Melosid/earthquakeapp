@@ -30,9 +30,9 @@ App uses:
     - to generate pie chart for magnitude distribution
 
 Screenshots:
--**Visualize strongest earthquake positions on Map** ![Filters and Map](image.png)
+- **Visualize strongest earthquake positions on Map** ![Filters and Map](image.png)
 
--**Visualize frequency per day and magnitude distribution** ![Charts](image-1.png)
+- **Visualize frequency per day and magnitude distribution** ![Charts](image-1.png)
 
 Stuff I'd like to add but didn't have the time:
 - **Unit testing**
