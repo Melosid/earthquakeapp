@@ -15,7 +15,15 @@
             <!-- Alert Column -->
             <ng-container matColumnDef="alert">
                 <th mat-header-cell *matHeaderCellDef> Alert </th>
-                <td mat-cell *matCellDef="let element"> {{element.alert}} </td>
+                <td mat-cell *matCellDef="let element">
+                    <span *ngIf="element.alert === 'red'" class="dot" style="background-color: red"><span
+                            class="tooltiptext">Red Alert</span></span>
+                    <span *ngIf="element.alert === 'green'" class="dot" style="background-color: greenyellow"><span
+                            class="tooltiptext">Green Alert</span></span>
+                    <span *ngIf="element.alert === 'yellow'" class="dot" style="background-color: yellow"><span
+                            class="tooltiptext">Yellow Alert</span></span>
+                    <span *ngIf="!element.alert" class="dot"><span class="tooltiptext">N/A</span></span>
+                </td>
             </ng-container>
 
             <!-- Date Column -->

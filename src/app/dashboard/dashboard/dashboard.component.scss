@@ -13,6 +13,7 @@
 .drawer-container {
     width: 100%;
     height: 100%;
+    padding-bottom: 32px;
 }
 
 .drawer {
@@ -36,5 +37,15 @@
         width: 32px;
         height: 32px;
         cursor: pointer;
+    }
+}
+
+.charts {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+
+    .chart {
+        flex: 1;
     }
 }

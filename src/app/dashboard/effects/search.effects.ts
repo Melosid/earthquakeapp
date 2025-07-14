@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { EearthquakeOrderBy, FrequencyPerDay, loadResultsFailed, loadResultsSummaryComplete, loadSummaryResults, loadTable, loadTableCountComplete, loadTableResults, loadTableResultsComplete, MagnitudeDistribution } from "../actions/search.actions";
 import { catchError, map, of, switchMap, withLatestFrom } from "rxjs";
-import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeature, EarthquakeFeatureCollection, QuakeCatalogService } from "../../quake-catalog.service";
+import { ALERT_TABLE_PAGE_SIZE, EarthquakeFeatureCollection, QuakeCatalogService } from "../../quake-catalog.service";
 import { getTableOrderby } from "../reducers/search.reducer";
 import { Store } from "@ngrx/store";
 
@@ -53,7 +53,7 @@ export class SearchEffects {
             return this.quakeService.query({ ...criteria, orderby: EearthquakeOrderBy.MAGNITUDE }).pipe(
                 map(data => {
                     const count = data.metadata.count;
-                    const strongest = data.features.slice(0, 3);
+                    const strongest = data.features.slice(0, 10);
                     let totalMag = 0;
                     for (let index = 0; index < data.features.length; index++) {
                         const quake = data.features[index];
@@ -62,7 +62,7 @@ export class SearchEffects {
                     const averageMagnitude = totalMag / count;
                     const frequency = this.frequencyPerDay(data);
                     const magnitudeDistribution = this.magnitudeDistribution(data);
-                    
+
                     return loadResultsSummaryComplete({ strongest, averageMagnitude, frequency, magnitudeDistribution })
                 }),
                 catchError(() => {

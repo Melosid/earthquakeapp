@@ -3,10 +3,11 @@
         <app-search></app-search>
     </mat-drawer>
     <mat-drawer-content class="content">
-        <app-summary></app-summary>
         <app-strongest-earthquakes-map></app-strongest-earthquakes-map>
         <app-alert-table></app-alert-table>
-        <app-earthquake-frequency-chart></app-earthquake-frequency-chart>
-        <app-earthquake-magnitude-distribution-chart></app-earthquake-magnitude-distribution-chart>
+        <div class="charts">
+            <app-earthquake-frequency-chart class="chart"></app-earthquake-frequency-chart>
+            <app-earthquake-magnitude-distribution-chart class="chart"></app-earthquake-magnitude-distribution-chart>
+        </div>
     </mat-drawer-content>
 </mat-drawer-container>
