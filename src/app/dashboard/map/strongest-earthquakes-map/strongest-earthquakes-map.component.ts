@@ -27,7 +27,7 @@ export class StrongestEarthquakesMapComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.map = L.map('map').setView([51.505, -0.09], 1);
+    this.map = L.map('map').setView([42.6026, 20.9030], 2);
     L.tileLayer(this.BASE_MAP_URL).addTo(this.map);
     this.layerGroup = new L.LayerGroup();
     this.layerGroup.addTo(this.map);

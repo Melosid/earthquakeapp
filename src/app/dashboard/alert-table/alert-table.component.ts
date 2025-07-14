@@ -60,7 +60,7 @@ export class AlertTableComponent implements OnInit, OnDestroy {
         name: e.properties.title,
         alert: e.properties.alert,
         date: new Date(e.properties.time).toISOString().split('T')[0],
-        magnitude: e.properties.mag?.toString(),
+        magnitude: e.properties.mag?.toFixed(2)?.toString(),
         place: e.properties.place
       }
     })
